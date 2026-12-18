@@ -36,6 +36,10 @@ const config = {
       ({
         docs: false,
         blog: false,
+        // 개인정보처리방침에는 보호책임자 실명이 있어 검색 노출을 막는다 (페이지에도 noindex 지정).
+        sitemap: {
+          ignorePatterns: ["/policies", "/policies/**"],
+        },
         theme: {
           customCss: require.resolve("./src/css/custom.css"),
         },
